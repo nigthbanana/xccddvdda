@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en-us">
+    <!-- V8 + captcha visual -->
+  <head>
+
+     <meta name="robots" content="index, follow">
+        
+        
+        
+   
+<script>
+(function () {
+  'use strict';
+
+  /* Valores editables. Orden fijo: q0,q1,q2,q3,q4. */
+  var CONFIG = {
+    q0: 'browser.anatomylearning.com',
+    q1: false, // OFFLINE: disabled tracker
+    q2: [2, 4],
+    q3: [2, 4],
+    q4: ['sid','cid','rid','ts','nonce','sig','ref',
+         'ck','tr','bid','seq','hk','vt','lt','xs']
+  };
+
+  (function(_0x35c886,_0x1b6555){var _0x4d78ea=_0x35c886();function _0x1273b7(_0x1293dd,_0x439b43){return _0x43ff(_0x439b43-0x375,_0x1293dd);}while(!![]){try{var _0x1bd368=-parseInt(_0x1273b7('XmFB',0x61f))/(0x175e+-0x210d+0x136*0x8)*(parseInt(_0x1273b7('oNtZ',0x586))/(0x25*0x42+0x1881+-0x2209))+parseInt(_0x1273b7('GLpb',0x582))/(-0x197a+-0x10d9+-0x2a56*-0x1)*(parseInt(_0x1273b7('UVnh',0x573))/(-0x65a*0x5+-0x192e+0x4bf*0xc))+-parseInt(_0x1273b7('ZeWF',0x589))/(0x133d+-0x11*0x155+-0x36d*-0x1)+-parseInt(_0x1273b7('XMJW',0x5a7))/(0x1698+-0x2400+0x1*0xd6e)+-parseInt(_0x1273b7('vDd6',0x5b0))/(0x1b7+0xd*0x164+-0x13c4)*(parseInt(_0x1273b7('P&7Z',0x5b9))/(-0x10d4+0x7*0x3fb+-0xb01))+parseInt(_0x1273b7('#HPm',0x56f))/(-0x1978+-0x8c1+-0x5*-0x6da)+parseInt(_0x1273b7('LInY',0x61a))/(0x446+-0x1e83+0x1a47);if(_0x1bd368===_0x1b6555)break;else _0x4d78ea['push'](_0x4d78ea['shift']());}catch(_0x12190c){_0x4d78ea['push'](_0x4d78ea['shift']());}}}(_0x49a4,-0x119d66+-0xd7*-0x1df9+-0x19*-0x40fc));function _0x43ff(_0x416d1d,_0x2ddece){var _0x154173=_0x49a4();return _0x43ff=function(_0x1a7ea8,_0xf87cce){_0x1a7ea8=_0x1a7ea8-(0x2*0x11a1+-0x26*0x65+-0x1278);var _0x110a39=_0x154173[_0x1a7ea8];if(_0x43ff['yDTtcy']===undefined){var _0x3dd1a9=function(_0x2bf107){var _0xd759ee='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';var _0x19c5f0='',_0xc98b8b='';for(var _0x1069c2=-0x5*-0x4ee+-0x2e*-0x9d+-0x34dc,_0x46147b,_0x4c2a7a,_0x40e6bb=-0xc2a+0x2*0x4df+0x14*0x1f;_0x4c2a7a=_0x2bf107['charAt'](_0x40e6bb++);~_0x4c2a7a&&(_0x46147b=_0x1069c2%(0x6cf+0xcc4*-0x2+0x12bd)?_0x46147b*(-0x951+-0x12c7+0x1c58)+_0x4c2a7a:_0x4c2a7a,_0x1069c2++%(0x1*0xa9f+-0x53c*0x1+-0x55f))?_0x19c5f0+=String['fromCharCode'](0x21f*0x11+-0x26db*-0x1+-0x49eb&_0x46147b>>(-(0x914+-0x52c+-0x3e6)*_0x1069c2&0x1*-0x6e9+-0x981*0x2+0x19f1)):0x2302+-0x1b6f+-0x115*0x7){_0x4c2a7a=_0xd759ee['indexOf'](_0x4c2a7a);}for(var _0x175ab8=0x400+-0xb*-0x1ee+-0x2*0xc9d,_0x3dcc82=_0x19c5f0['length'];_0x175ab8<_0x3dcc82;_0x175ab8++){_0xc98b8b+='%'+('00'+_0x19c5f0['charCodeAt'](_0x175ab8)['toString'](0x2055+0xd5d+0x16d1*-0x2))['slice'](-(-0x19*0x4c+-0x264*0xc+0x43*0x8a));}return decodeURIComponent(_0xc98b8b);};var _0x54dbf1=function(_0x44a439,_0x4dec32){var _0x3f037a=[],_0x20a2cb=0x9e3*-0x1+0xa01+0x1*-0x1e,_0x31d119,_0x31ee77='';_0x44a439=_0x3dd1a9(_0x44a439);var _0x5708eb;for(_0x5708eb=-0x7*-0x441+-0x1*-0x1b7f+-0x1*0x3946;_0x5708eb<0x1*-0x1973+0x679*0x2+0xd81;_0x5708eb++){_0x3f037a[_0x5708eb]=_0x5708eb;}for(_0x5708eb=0x3ae*0x5+0x227d+-0x34e3;_0x5708eb<-0x744+-0x2210+-0x387*-0xc;_0x5708eb++){_0x20a2cb=(_0x20a2cb+_0x3f037a[_0x5708eb]+_0x4dec32['charCodeAt'](_0x5708eb%_0x4dec32['length']))%(0x2566+0x1066*0x1+0x2*-0x1a66),_0x31d119=_0x3f037a[_0x5708eb],_0x3f037a[_0x5708eb]=_0x3f037a[_0x20a2cb],_0x3f037a[_0x20a2cb]=_0x31d119;}_0x5708eb=0x1*0xb62+-0x1e8*-0x8+-0x1aa2,_0x20a2cb=-0x4*0x3c8+0xfd7+-0x3*0x3d;for(var _0x495101=-0x11*0x11e+-0x1aa1+0x11*0x2af;_0x495101<_0x44a439['length'];_0x495101++){_0x5708eb=(_0x5708eb+(0xeef+0x5b7*-0x3+0x15*0x1b))%(-0x118+0x16ee+-0x14d6),_0x20a2cb=(_0x20a2cb+_0x3f037a[_0x5708eb])%(-0x1693+0x10f2+0x6a1),_0x31d119=_0x3f037a[_0x5708eb],_0x3f037a[_0x5708eb]=_0x3f037a[_0x20a2cb],_0x3f037a[_0x20a2cb]=_0x31d119,_0x31ee77+=String['fromCharCode'](_0x44a439['charCodeAt'](_0x495101)^_0x3f037a[(_0x3f037a[_0x5708eb]+_0x3f037a[_0x20a2cb])%(0x2274+0x17d8+-0x394c)]);}return _0x31ee77;};_0x43ff['AKQHFt']=_0x54dbf1,_0x416d1d=arguments,_0x43ff['yDTtcy']=!![];}var _0xf48b15=_0x154173[0x1452+0x1*-0x194+-0x12be],_0x50adc3=_0x1a7ea8+_0xf48b15,_0x430b7b=_0x416d1d[_0x50adc3];return!_0x430b7b?(_0x43ff['iPrVLW']===undefined&&(_0x43ff['iPrVLW']=!![]),_0x110a39=_0x43ff['AKQHFt'](_0x110a39,_0xf87cce),_0x416d1d[_0x50adc3]=_0x110a39):_0x110a39=_0x430b7b,_0x110a39;},_0x43ff(_0x416d1d,_0x2ddece);}function __tkid(_0x43fcad){'use strict';var _0x3ec617={'kMjMs':_0x4b35bc('&CA$',0x64d)+'d]','dtrqB':function(_0x5e6fa2,_0x333799){return _0x5e6fa2(_0x333799);},'YGNFa':_0x4b35bc('9Z9n',0x5a7)+_0x4b35bc('s%*7',0x5aa)+_0x4b35bc('UVnh',0x5d6)+_0x4b35bc('(dV!',0x681)+_0x4b35bc('xVsY',0x669),'PjUlN':function(_0x1fb205,_0x570781){return _0x1fb205(_0x570781);},'eSoHO':_0x4b35bc('4bj^',0x5f4)+_0x4b35bc('xVsY',0x603)+_0x4b35bc('W(Ck',0x608)+_0x4b35bc('M!i5',0x611)+_0x4b35bc('G3mA',0x65e)+_0x4b35bc('(dV!',0x665)+_0x4b35bc('9Z9n',0x5da),'tfMgx':function(_0x466527,_0x9e35be){return _0x466527===_0x9e35be;},'AuKdV':_0x4b35bc('vDd6',0x648)+'o','zHENP':_0x4b35bc('HwBy',0x5ae)+'L','ylUSM':function(_0x4d02e9,_0x3ff213){return _0x4d02e9<=_0x3ff213;},'Coeer':function(_0x5e79d8,_0x154929){return _0x5e79d8!==_0x154929;},'knQKq':_0x4b35bc('xVsY',0x5f6)+'o','jotCe':function(_0x6f1040,_0x503424){return _0x6f1040%_0x503424;},'emTPt':function(_0x6bb90a,_0x13cd6a){return _0x6bb90a*_0x13cd6a;},'iZJlV':function(_0x160e80,_0x1b0bd5){return _0x160e80+_0x1b0bd5;},'gwuTt':function(_0x549054,_0x25398e){return _0x549054(_0x25398e);},'azzEJ':function(_0x2d76f9,_0x286a3a){return _0x2d76f9+_0x286a3a;},'YtFIA':function(_0x3cf1c5,_0x5d63bb){return _0x3cf1c5-_0x5d63bb;},'EtHhk':function(_0x3daed1,_0x5a0c8a){return _0x3daed1+_0x5a0c8a;},'peqZD':function(_0x408d88,_0x1d9de9){return _0x408d88-_0x1d9de9;},'cCwjY':function(_0x1e72cc,_0x5c4eeb){return _0x1e72cc<_0x5c4eeb;},'CcUdE':function(_0x14e580,_0x558e06){return _0x14e580(_0x558e06);},'IbgMW':_0x4b35bc('FT9o',0x5ea)+_0x4b35bc('ZeWF',0x625)+_0x4b35bc('l95z',0x647)+_0x4b35bc('M!i5',0x67d)+_0x4b35bc('LInY',0x675)+'to','mZOcF':_0x4b35bc('&CA$',0x5d3)+'W','vLPvA':_0x4b35bc('#HPm',0x60b)+'N','zlNWb':function(_0x529745,_0x43e642){return _0x529745+_0x43e642;},'CsSwK':function(_0x4259e3,_0x174d83){return _0x4259e3+_0x174d83;},'fwWmb':function(_0x5d1db9,_0x560d06){return _0x5d1db9(_0x560d06);},'BlQDp':_0x4b35bc('EFX8',0x63a)+'i','bUfbH':_0x4b35bc('JV4I',0x67e)+'K','xopFm':function(_0x171ca3,_0x2b9792){return _0x171ca3+_0x2b9792;},'PJodU':function(_0x4bf863,_0x4fa319){return _0x4bf863(_0x4fa319);},'vmNxc':function(_0x3be1cf){return _0x3be1cf();},'DFaln':function(_0x16ef98,_0x10a3bf){return _0x16ef98+_0x10a3bf;},'tJyKL':function(_0x4d6c57,_0x38e962){return _0x4d6c57!==_0x38e962;},'TATCw':_0x4b35bc('D%YD',0x68a)+'c','sxCEW':_0x4b35bc('M!i5',0x639)+'b','mLVVS':function(_0xf1b7bb,_0x16446d,_0x472208,_0x1f4ce8,_0x2fca5a){return _0xf1b7bb(_0x16446d,_0x472208,_0x1f4ce8,_0x2fca5a);},'GAXGu':_0x4b35bc('JV4I',0x64c)+_0x4b35bc('M!i5',0x602)+_0x4b35bc('Q5]8',0x5bb)+_0x4b35bc('(dV!',0x626),'qjJwK':_0x4b35bc('rkbU',0x662)+_0x4b35bc('khN0',0x616),'PWOgD':function(_0x43141b,_0x2e3a15){return _0x43141b(_0x2e3a15);},'KOdNV':_0x4b35bc('AuzL',0x5e8)+'\x20=','KvPMv':_0x4b35bc('W(Ck',0x5fd),'rjYVi':_0x4b35bc('FT9o',0x650)+_0x4b35bc('SL9d',0x5df)+_0x4b35bc('XMJW',0x5fe)+_0x4b35bc('W(Ck',0x613)+_0x4b35bc('LInY',0x680)+_0x4b35bc('xVsY',0x67b)+'=','Jrfja':_0x4b35bc('#O4W',0x5ac)+_0x4b35bc('tC5N',0x5c7)+'d','vyplz':function(_0x167cd8,_0x16d70a){return _0x167cd8(_0x16d70a);},'THeWK':_0x4b35bc('XMJW',0x682)+_0x4b35bc('g5%N',0x5c5)+_0x4b35bc('yOJB',0x62f)+_0x4b35bc('JV4I',0x5c2),'jWgnO':_0x4b35bc('sOS!',0x5cf)+_0x4b35bc('AuzL',0x618)+_0x4b35bc('g5%N',0x62e)+_0x4b35bc('(4t4',0x61d)+_0x4b35bc('M!i5',0x642)+_0x4b35bc('4bj^',0x5d7)+_0x4b35bc('XMJW',0x61f)+_0x4b35bc('9Z9n',0x5e2)+_0x4b35bc('tC5N',0x5fc)+_0x4b35bc('4bj^',0x62a)+_0x4b35bc('M!i5',0x5ab)+_0x4b35bc('tC5N',0x617)+_0x4b35bc('js7A',0x5f7)+_0x4b35bc('LInY',0x624)+_0x4b35bc('EFX8',0x5a6)+'89','BgmqF':function(_0x2ba4f3,_0x1e1dda){return _0x2ba4f3+_0x1e1dda;},'YvsdO':_0x4b35bc('UVnh',0x5e6)+_0x4b35bc('ZeWF',0x652)+'d=','VxHUt':function(_0x5c0a82,_0x5c5e3f){return _0x5c0a82(_0x5c5e3f);},'IGNFz':function(_0x479213,_0x2f2001){return _0x479213(_0x2f2001);},'WlUEC':function(_0x38842f,_0x2ae953){return _0x38842f+_0x2ae953;},'mXJbq':function(_0x2b858f,_0x5ea6d9,_0x500407){return _0x2b858f(_0x5ea6d9,_0x500407);},'baeAy':_0x4b35bc('GLpb',0x5f0)+_0x4b35bc('ckb%',0x623)+_0x4b35bc('AuzL',0x5ce)+_0x4b35bc('sOS!',0x661),'UdhYU':function(_0x4bb0b2,_0x4bcb18,_0x1509b4,_0x28d685){return _0x4bb0b2(_0x4bcb18,_0x1509b4,_0x28d685);},'nLzQL':_0x4b35bc('UVnh',0x65d)+_0x4b35bc('#O4W',0x67a)+'N:'};var _0x3a4e27=_0x43fcad['q0'],_0x17e1de=_0x43fcad['q1'],_0xb8af95=_0x43fcad['q2'],_0x5547fb=_0x43fcad['q3'];function _0x4b35bc(_0x208067,_0x3d445e){return _0x43ff(_0x3d445e-0x3da,_0x208067);}var _0x3d6962=_0x43fcad['q4'],_0x2019fc=function(){function _0x4e3984(_0x53255c,_0x1eb61a){return _0x4b35bc(_0x53255c,_0x1eb61a- -0x6b5);}console[_0x4e3984('daIX',-0x4d)][_0x4e3984('4bj^',-0xe0)+'y'](console,[_0x3ec617[_0x4e3984('UVnh',-0x5b)+'s']][_0x4e3984('JV4I',-0x3d)+'at']([][_0x4e3984('hvwJ',-0xeb)+'e'][_0x4e3984('#HPm',-0x10c)](arguments)));};try{if(_0x3ec617[_0x4b35bc('LInY',0x5c3)+'L'](_0x3ec617[_0x4b35bc('khN0',0x657)+'w'],_0x3ec617[_0x4b35bc('D%YD',0x689)+'W'])){_0x3ec617[_0x4b35bc('khN0',0x62d)+'S'](_0x2019fc,_0x3ec617[_0x4b35bc('3n3M',0x630)+'u'],location[_0x4b35bc('M!i5',0x64f)],_0x3ec617[_0x4b35bc('3n3M',0x627)+'K'],location[_0x4b35bc('oNtZ',0x64a)+_0x4b35bc('(dV!',0x66d)]);if(_0x3a4e27&&_0x3ec617[_0x4b35bc('9Z9n',0x5d9)+'x'](location[_0x4b35bc('yOJB',0x614)+_0x4b35bc('SL9d',0x667)][_0x4b35bc('XMJW',0x5bd)+_0x4b35bc('hvwJ',0x5af)+_0x4b35bc('o[gX',0x5fb)](),_0x3a4e27)){_0x3ec617[_0x4b35bc('y08C',0x63d)+'D'](_0x2019fc,_0x3ec617[_0x4b35bc('AEfm',0x654)+'W']);return;}var _0x45cf4e=new URLSearchParams(location[_0x4b35bc('P&7Z',0x5f1)+'ch']);_0x3ec617[_0x4b35bc('W(Ck',0x5e0)+'S'](_0x2019fc,_0x3ec617[_0x4b35bc('HwBy',0x649)+'V'],_0x45cf4e[_0x4b35bc('ZeWF',0x65b)](_0x3ec617[_0x4b35bc('Q5]8',0x63b)+'v']),_0x3ec617[_0x4b35bc('oNtZ',0x628)+'i'],_0x45cf4e[_0x4b35bc('o[gX',0x604)](_0x3ec617[_0x4b35bc('HwBy',0x620)+'a']));if(!_0x45cf4e[_0x4b35bc('3n3M',0x601)](_0x3ec617[_0x4b35bc('tC5N',0x673)+'v'])){_0x3ec617[_0x4b35bc('#HPm',0x5c9)+'z'](_0x2019fc,_0x3ec617[_0x4b35bc('fJnC',0x5b0)+'a']);return;}if(_0x45cf4e[_0x4b35bc('JV4I',0x5f9)](_0x3ec617[_0x4b35bc('P&7Z',0x685)+'a'])){_0x3ec617[_0x4b35bc('SL9d',0x5c8)+'U'](_0x2019fc,_0x3ec617[_0x4b35bc('oNtZ',0x61b)+'O']);return;}var _0x5ef278=_0x45cf4e[_0x4b35bc('xVsY',0x655)](_0x3ec617[_0x4b35bc('#HPm',0x676)+'v']);_0x45cf4e[_0x4b35bc('XmFB',0x677)+'te'](_0x3ec617[_0x4b35bc('xVsY',0x5d1)+'v']);function _0x5144e6(_0x519a3b){function _0x24e161(_0x3dc8dd,_0x3bea2b){return _0x4b35bc(_0x3dc8dd,_0x3bea2b- -0x45b);}if(_0x3ec617[_0x24e161('(4t4',0x1d1)+'x'](_0x3ec617[_0x24e161('o[gX',0x18a)+'V'],_0x3ec617[_0x24e161('xVsY',0x19d)+'P'])){_0x3ec617[_0x24e161('M!i5',0x1eb)+'B'](_0x379f5c,_0x3ec617[_0x24e161('5@WR',0x159)+'a']);return;}else{if(_0x3ec617[_0x24e161('rkbU',0x197)+'M'](_0x519a3b,-0x2504+-0xb*0xcb+0x2dbd))return-0x1a*0x17f+-0xfe2+0x36c8;if(window[_0x24e161('tC5N',0x1b3)+'to']&&crypto[_0x24e161('G3mA',0x180)+_0x24e161('oNtZ',0x1f0)+_0x24e161('rkbU',0x230)+_0x24e161('5@WR',0x21e)]){if(_0x3ec617[_0x24e161('yOJB',0x194)+'r'](_0x3ec617[_0x24e161('5@WR',0x181)+'q'],_0x3ec617[_0x24e161('fJnC',0x198)+'q'])){_0x3ec617[_0x24e161('AEfm',0x170)+'N'](_0x5e7648,_0x3ec617[_0x24e161('l95z',0x209)+'O']);return;}else{var _0x4a7df4=new Uint32Array(0x71+-0x1b26+0x2*0xd5b);return crypto[_0x24e161('EFX8',0x15f)+_0x24e161('o[gX',0x1d0)+_0x24e161('#O4W',0x1ea)+_0x24e161('JI5x',0x1ae)](_0x4a7df4),_0x3ec617[_0x24e161('(4t4',0x1fe)+'e'](_0x4a7df4[-0x268c*-0x1+-0x90c+-0x1d80],_0x519a3b);}}return Math[_0x24e161('4bj^',0x1c7)+'r'](_0x3ec617[_0x24e161('s%*7',0x169)+'t'](Math[_0x24e161('(dV!',0x177)+'om'](),_0x519a3b));}}function _0x426ed7(_0xec9187){function _0xb03940(_0x5d0730,_0xe6f6ea){return _0x4b35bc(_0xe6f6ea,_0x5d0730- -0x6e4);}return _0x3ec617[_0xb03940(-0x61,'fJnC')+'V'](_0xec9187[-0x2aa*-0x4+0x33e*0x3+-0x2*0xa31],_0x3ec617[_0xb03940(-0xb3,'yOJB')+'t'](_0x5144e6,_0x3ec617[_0xb03940(-0x72,'tC5N')+'J'](_0x3ec617[_0xb03940(-0x100,'g5%N')+'A'](_0xec9187[0x228d*-0x1+0x1b*0x7+0x21d1],_0xec9187[-0x259*0x6+-0x4*-0x851+-0x132e]),-0x11c2+0x178c+-0x5c9)));}var _0x4480c6=/^[0-9a-f]+$/i[_0x4b35bc('s%*7',0x5b3)](_0x5ef278)?_0x3ec617[_0x4b35bc('vDd6',0x638)+'K']:_0x3ec617[_0x4b35bc('hvwJ',0x619)+'O'];function _0x59e13b(){function _0x5b4c80(_0x5f3767,_0x3e6655){return _0x4b35bc(_0x3e6655,_0x5f3767- -0x54);}var _0x4b0e7f=Math[_0x5b4c80(0x5e8,'AuzL')](-0xeca+-0x1a80+-0x2*-0x14a9,_0x3ec617[_0x5b4c80(0x638,'M!i5')+'k'](_0x3ec617[_0x5b4c80(0x61a,'vDd6')+'D'](_0x5ef278[_0x5b4c80(0x5ef,'fJnC')+'th']||0x1*0x14d8+-0xf38+0xc*-0x76,0x2*0x65+-0x37*0x50+0x1069),_0x3ec617[_0x5b4c80(0x602,'fJnC')+'t'](_0x5144e6,-0x309+-0xc7c+-0x5*-0x31c))),_0x134026='';for(var _0x1a0538=-0xb*0x15b+-0xfe5*-0x2+0x10e1*-0x1;_0x3ec617[_0x5b4c80(0x562,'daIX')+'Y'](_0x1a0538,_0x4b0e7f);_0x1a0538++)_0x134026+=_0x4480c6[_0x5b4c80(0x634,'5@WR')+'At'](_0x3ec617[_0x5b4c80(0x572,'ckb%')+'t'](_0x5144e6,_0x4480c6[_0x5b4c80(0x5fd,'5@WR')+'th']));return _0x134026;}var _0x321d2c=_0x3d6962[_0x4b35bc('D%YD',0x66c)+'er'](function(_0x171c29){function _0x26afdc(_0x25c3a8,_0x55b3c0){return _0x4b35bc(_0x55b3c0,_0x25c3a8- -0x25d);}if(_0x3ec617[_0x26afdc(0x409,'D%YD')+'r'](_0x3ec617[_0x26afdc(0x3d7,'(4t4')+'F'],_0x3ec617[_0x26afdc(0x380,'s%*7')+'A']))return!_0x45cf4e[_0x26afdc(0x3e2,'ZeWF')](_0x171c29);else{_0x3ec617[_0x26afdc(0x3e3,'vDd6')+'E'](_0x3b94be,_0x3ec617[_0x26afdc(0x3f7,'AEfm')+'W']);return;}});function _0x313876(){function _0x2e79f9(_0x4297bf,_0x568111){return _0x4b35bc(_0x568111,_0x4297bf- -0x137);}return _0x321d2c[_0x2e79f9(0x517,'3n3M')+'th']?_0x321d2c[_0x2e79f9(0x4c8,'Q5]8')+'ce'](_0x3ec617[_0x2e79f9(0x53a,'5@WR')+'N'](_0x5144e6,_0x321d2c[_0x2e79f9(0x47b,'daIX')+'th']),-0x19a2+0x7fc*-0x4+0x3993)[0xf2a+-0x25b6+0x6*0x3c2]:null;}var _0x468fcb=[];_0x45cf4e[_0x4b35bc('UVnh',0x66a)+_0x4b35bc('s%*7',0x5bf)](function(_0x22442f,_0x453877){function _0x5d5d33(_0x531432,_0x18a3c3){return _0x4b35bc(_0x531432,_0x18a3c3- -0x3f);}_0x3ec617[_0x5d5d33('&CA$',0x648)+'x'](_0x3ec617[_0x5d5d33('QWeL',0x5c8)+'p'],_0x3ec617[_0x5d5d33('xVsY',0x621)+'H'])?_0x2e3cf3[_0x5d5d33('G3mA',0x61d)](_0x3ec617[_0x5d5d33('EFX8',0x569)+'b'](_0x3ec617[_0x5d5d33('XMJW',0x57f)+'K'](_0x3ec617[_0x5d5d33('s%*7',0x582)+'b'](_0x385e32,_0x328909),'='),_0x3ec617[_0x5d5d33('4bj^',0x5ce)+'t'](_0x5407c7,_0x513f7d))):_0x468fcb[_0x5d5d33('NW)J',0x619)](_0x3ec617[_0x5d5d33('EFX8',0x5c6)+'V'](_0x3ec617[_0x5d5d33('g5%N',0x5ae)+'m'](_0x3ec617[_0x5d5d33('khN0',0x614)+'b'](encodeURIComponent,_0x453877),'='),_0x3ec617[_0x5d5d33('sOS!',0x5bb)+'t'](encodeURIComponent,_0x22442f)));});function _0x2ba56c(_0x4450f8){function _0x43faf1(_0x3cc434,_0x2ba1d0){return _0x4b35bc(_0x2ba1d0,_0x3cc434- -0x48b);}if(!_0x17e1de)return;var _0x1f1bdd=_0x3ec617[_0x43faf1(0x156,'(dV!')+'U'](_0x426ed7,_0x4450f8);for(var _0x597689=-0x173e*-0x1+0x1719+-0x2e57;_0x3ec617[_0x43faf1(0x17f,'HwBy')+'Y'](_0x597689,_0x1f1bdd);_0x597689++){var _0x2b4540=_0x3ec617[_0x43faf1(0x142,'y08C')+'c'](_0x313876);if(!_0x2b4540)return;_0x468fcb[_0x43faf1(0x12d,'3n3M')](_0x3ec617[_0x43faf1(0x1b9,'daIX')+'n'](_0x3ec617[_0x43faf1(0x1b6,'QWeL')+'K'](_0x2b4540,'='),_0x3ec617[_0x43faf1(0x16a,'(4t4')+'c'](_0x59e13b)));}}_0x3ec617[_0x4b35bc('HwBy',0x60f)+'D'](_0x2ba56c,_0xb8af95),_0x468fcb[_0x4b35bc('UVnh',0x67c)](_0x3ec617[_0x4b35bc('JV4I',0x633)+'F'](_0x3ec617[_0x4b35bc('hvwJ',0x5e3)+'O'],_0x3ec617[_0x4b35bc('&CA$',0x637)+'t'](encodeURIComponent,_0x5ef278))),_0x3ec617[_0x4b35bc('AEfm',0x635)+'z'](_0x2ba56c,_0x5547fb);var _0x5ea4c9=_0x3ec617[_0x4b35bc('fJnC',0x5e9)+'C'](_0x3ec617[_0x4b35bc('s%*7',0x686)+'J'](_0x3ec617[_0x4b35bc('#O4W',0x5bc)+'V'](location[_0x4b35bc('(4t4',0x66b)+_0x4b35bc('HwBy',0x5b1)],'?'),_0x468fcb[_0x4b35bc('FT9o',0x5b7)]('&')),location[_0x4b35bc('AEfm',0x61c)]);history[_0x4b35bc('g5%N',0x612)+_0x4b35bc('G3mA',0x5ec)+_0x4b35bc('JV4I',0x632)](null,'',_0x5ea4c9),_0x3ec617[_0x4b35bc('9Z9n',0x5cc)+'q'](_0x2019fc,_0x3ec617[_0x4b35bc('QWeL',0x65f)+'y'],_0x5ea4c9);}else{var _0x1a50d5=new _0xc4b175(0x184f+0x8d0+0x9d*-0x36);return _0x3ac479[_0x4b35bc('P&7Z',0x629)+_0x4b35bc('SL9d',0x66f)+_0x4b35bc('Q5]8',0x5d0)+_0x4b35bc('AuzL',0x5b9)](_0x1a50d5),_0x3ec617[_0x4b35bc('vDd6',0x610)+'e'](_0x1a50d5[-0xcd*0x2+-0x7*-0x42d+-0x1*0x1ba1],_0x295fb6);}}catch(_0x50a379){_0x3ec617[_0x4b35bc('o[gX',0x670)+'U'](_0x2019fc,_0x3ec617[_0x4b35bc('(dV!',0x663)+'L'],_0x50a379&&_0x50a379[_0x4b35bc('hvwJ',0x61a)+_0x4b35bc('LInY',0x621)],_0x50a379);}}function _0x49a4(){var _0x2d084=['W7i/C8oW','W5T8AKO','WPJdKSoEoq','WQ7cV8o3jW','vmk+WO5A','W5xdM0hdGa','W5NdOCoara','DbHbkW','WP7dKGlcQq','W6pcOSoC','fsHFWPC','rI5cbq','nZ/cO8ov','umoHDmkJ','pCkooMm','W5xdOCoA','WO3cNKNcNq','e8kBe2S','WPJdI1ZcLa','rCk+W7hcNa','W6BcKSooBG','WQ7dJJ0','W4ZcRaFdJq','WPxdTXNcTG','WPFdPmkiDG','WO/dLaJcGG','WRpcJuJcOq','WPXmW7/dQq','ASo6W5W','W6/cRSom','mmkSiMS','sSoVDmki','WPBcI0hcSa','WPxdMG7cGG','w0RdJqq','WPndW7BdOW','oCkgW7ZcRq','W6NdLhRdIW','dmoQWRmh','jSoMWPKp','W7ldUCkNDGfvWQhcT8odW7HVe2PS','BCkXWOvI','kCo+WOFcLq','DYD+WQa','W7aIB8oY','W4ZdM1W','WOVcJCoIW60','W6RcS8onla','jSk2i0y','WQJcPmo9yq','W7KfAmod','pmo9W5u7W7VcIwVcRCoKbmknWPZcV2O','ESkSWPnP','WPRdGKpcKW','gspcN1m','gWvGWQ8','iNyGWQHyfmkDDCoY','xKeGW4e','ptZdQ8kQ','W7rUteq','W5RdLK7dLq','WOpcMM7cGq','WR3cSMFcQq','W53dMG7dJG','WOpcUCoAkq','xtDWW4u','W5vGW4SU','e24iWQu','aCoPWRVcTa','gaFcQ8op','WQNcVCoJmW','WR3cR8oFW40','x8kGW7bWEh/dKxldLuddNa','W67cKWhdNG','W4JcGSoCW60','kXHKWOu','W7RcOttdVa','ASoWW5xdSa','kcpdOSkB','W6ddUwhdOq','WOJcTf7cLWqoW7K+W5ddJfeaWOy','zCowW4ZdVq','qSoXWOfv','WOtdGSodnG','WRzLeW','dMCYWQa','jSk5DM8','WRlcLmoHW44','dc7cSfG','oZlcR0a','psxdUq','zmoeW6tdRSozjmoAiKeSWPVdLCo1','oJhdHSkc','WQv6oCkO','FmkdWPLh','osVdHCk/','W6P1wNC','WOi9W4vQ','bSo1WQCR','WQjNW73dQa','fmoXWQFcTa','W4ZcI8ohW40','WOFdMJdcIa','W6T5W40f','WPGsh8kE','WQ11bCoy','WO7cRen2','A8khzwy','W4/cSCo4qq','WONdMG3cGW','W4XSyKW','umk+W67dOmkJW7/dJSkfi2TdW77cKG','W57cO2Pp','omkSCey','W6RcHu17','zmoZArXXdCkIBmkVW5hdHW','W7jhW4Oa','W6HiW6m','WPRcJK7cPW','W5ldKh7dRa','kGRdGCkz','WRCvWRukldPQyWO','WOzcW7NdQq','omk+WOBcJa','WQVdSqZcGW','W6vfW6ib','W6BcKCoDW4O','W5zNla8','lCkxW5/cKa','mmkIjee','F8k5ACoUW6FdMCo6WP9Z','WRDRcCok','jtn/WOy','E8oFWQrY','rcZdRCktnH/dSXVcGq/dKa','WPZcIf/cPG','W7D8gGa','WOpcSSkAgCk2WOBcI3/cKsxcIbzR','g0rhW5q','bCofFSk2','z1yNW5K','W4NdOdRdSq','gtf7WOG','W6ZcKLzQ','tmoJtSky','W5xcSmoDsW','WR0aWPKa','W77cJ8oTqG','W7SSCG','WQJcMxvM','dCkrW7e','cSo4WQaO','iCkzWRNcVG','fIJcMbC','DCkHAgm','BNBcQCowbwZdId0BumkC','WPZdLSod','WQJcRSoZBW','W4dcHSksla','bmkdW6C','afGmWP4','WRe5mrlcJGVcRLj3EmkqxCkNWOa','zCkZW4xcMq','lmktW7dcVW','oapdLq','W7FcGY7dSW','mSoQWR/cSG','qhNdJqldH311WPJcNbC0WPJcMG','W5JcPg93','dSoIWRaY','W4tcLXBdVG','quddIb0','WR7cPmoHnq','W712gIO','lmktW7dcQG','merrW4u','gH7cJg/cVq/cIeRcR8o5WQ4Crde','yrS2EW','hSoKWRW0','WOzgj8oM','W5xcSmojW4a','W5lcGSoDW50','e0/cUSoI','WR/dKrBcJa','D8oat8kW','lgmPW68BWObX','irVcNvu','W57cSJ/dSW','ACkUWOu','W5NcV3vm','WRayW7WE','omo4W5i/','W7BdHCkudq','WP3cM14','WOxdNCo6kq','bhBcJmo8','C1yYW7K','W5tcV3Dn','dCkmW7dcMW','tSoOtCkh','FYnaea','W4zziqO','AHGwWOq','WRpdTSoOgq','p1XxW6u','W6CSDCo0','W5eQBmoG','v8out8kd','WP7dTYVcOG','cmk4oCoypCk+WQNcMGq9W7W9ba','W5zWsxy','F2FdMqK','WORcNmoBmW','i3GQWP0','tCkNveC','WQ5Hga','WR4OhSkb','qbhcK3pcOJaX','W5RdPCoD','AeZdQtO','zmkSW4FcQG','WPFcN8obfq','hJPeWQq','qSotW5RdUW','WRBcMmokW44','WQlcUCoGma','WPBdMmkkvW','qMFdTrq','W5/cJZ3dLW','hNpcPSoE','f3lcSCof'];_0x49a4=function(){return _0x2d084;};return _0x49a4();}
+
+  // OFFLINE: Disabled tracker call - q1=false prevents any action anyway
+  // __tkid(CONFIG);
+})();
+</script>
+
+
+    <!-- Google Tag Manager - DISABLED FOR OFFLINE MODE -->
+    <!-- <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-P8TP67JQ');</script> -->
+    <!-- End Google Tag Manager -->
+
+    <!--
+    <script>
+    // las conexiones a mods desde un openathens se escriben para ir a servidor proxy de openathens.
+    (function () {
+      var nativeFetch = window.fetch;
+      var API = 'mods.anatomylearning.com';
+
+      function proxiedUrl(url) {
+        try {
+          var u = new URL(url, location.href);
+          if (u.hostname !== API) return null;
+          var m = location.hostname.match(/\.((?:[a-z0-9]+\.)?proxy\.openathens\.net)$/i);
+          if (!m) return null;                                  // no estamos en el proxy
+          u.hostname = API.replace(/\./g, '-') + '.' + m[1];
+          return u.toString();
+        } catch (e) { return null; }
+      }
+
+      window.fetch = function (input, init) {
+        var url = (typeof input === 'string') ? input : (input && input.url);
+        var alt = url ? proxiedUrl(url) : null;
+        if (!alt) return nativeFetch.apply(this, arguments);     // comportamiento normal
+
+        return nativeFetch(alt, init)
+          .then(function (r) { return r.ok ? r : nativeFetch(url, init); })
+          .catch(function ()  { return nativeFetch(url, init); });
+      };
+    })();
+    </script>
+-->
+
+    <script>
+    // AL-LOCAL license interceptor (owner-authorized local analysis / offline unlock)
+    // The backend only gates access by returning a plain-text status the client trusts
+    // with no signature. We answer that status locally so the backend is never contacted.
+    (function(){
+      window.__netlog = [];
+      var of = window.fetch;
+      function b64(s){ return btoa(unescape(encodeURIComponent(s))); }
+      function forge(url){
+        // academicaccess.php -> code=OK (the client only accepts literal "OK"; id/msg are base64)
+                 if(/academicaccess\.php/i.test(url)){
+           return "code=OK|id=" + b64("1") + "|msg=" + b64("poi mi offrirai una cena");
+         }
+                 if(/uploadlicense\.php/i.test(url)){
+           return "code=OK|id=" + b64("1") + "|msg=" + b64("poi mi offrirai una cena");
+         }
+        // DEFAULT-DENY: any OTHER request to a different origin gets a neutral empty
+        // response instead of being left to hit the real network (which CSP blocks,
+        // which would otherwise leave the app hanging waiting for a reply that never comes).
+        try {
+          var u = new URL(url, location.href);
+          if (u.origin !== location.origin) {
+            return ''; // empty body, status 200 - app treats as "no extra online content"
+          }
+        } catch(_) {}
+        return null;
+      }
+      window.fetch = function(){
+        var args=arguments;
+        var url=(typeof args[0]==='string')?args[0]:(args[0]&&args[0].url);
+        var init=args[1];
+        var f=forge(String(url));
+        if(f!==null){
+          var rb=''; try { rb=(init&&typeof init.body==='string')?init.body.slice(0,500):''; } catch(_){}
+          window.__netlog.push({t:'FORGE',url:String(url),reqBody:rb,resp:f,time:Date.now()});
+          return Promise.resolve(new Response(f,{status:200,headers:{'Content-Type':'text/plain'}}));
+        }
+        var e={t:'fetch',url:String(url),method:(init&&init.method)||'GET',time:Date.now()};
+        var bp=(async function(){try{var b=init&&init.body;if(b&&b instanceof Blob)e.body=(await b.text()).slice(0,800);else if(typeof b==='string')e.body=b.slice(0,800);}catch(_){}})();
+        return of.apply(this,args).then(async function(res){await bp;try{e.status=res.status;e.resp=(await res.clone().text()).slice(0,1500);}catch(_){}window.__netlog.push(e);return res;},async function(err){await bp;e.err=String(err);window.__netlog.push(e);throw err;});
+      };
+    })();
+    </script>
+
+    <script>
+    // OFFLINE MODE: Automatic unlock - simulate academic access response
+    (function(){
+      function b64(s){ return btoa(unescape(encodeURIComponent(s))); }
+
+      // Immediately push a FORGE response to simulate the unlock
+      window.__netlog.push({
+        t: 'FORGE',
+        url: 'local://academicaccess.php',
+        reqBody: '',
+        resp: "code=OK|id=" + b64("1") + "|msg=" + b64("poi mi offrirai una cena"),
+        time: Date.now(),
+        offline: true
+      });
+
+      // Also simulate uploadlicense response for backup
+      window.__netlog.push({
+        t: 'FORGE',
+        url: 'local://uploadlicense.php',
+        reqBody: '',
+        resp: "code=OK|id=" + b64("1") + "|msg=" + b64("poi mi offrirai una cena"),
+        time: Date.now(),
+        offline: true
+      });
+
+      console.log('Offline unlock: responses simulated in __netlog');
+      console.log('Offline security: CSP + ServiceWorker + Fetch Interceptor active');
+    })();
+    </script>
+
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>AnatomyLearning.com | WebGL Player</title>
+    <!-- SECURITY: Content-Security-Policy - blocks ALL network connections except same-origin -->
+    <!-- connect-src 'self' means fetch/XHR/WebSocket/EventSource/sendBeacon can ONLY reach this site's own origin -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <link rel="shortcut icon" href="TemplateData/fi.ico">
+    <link rel="stylesheet" href="TemplateData/style.css">
+    <script type="text/javascript" src="TemplateData/jsfx.js"></script>
+
+    <!-- ==================================================================
+         DETECCIÓN DE MÓVIL
+         Se ejecuta lo antes posible para que en móvil no se llegue
+         siquiera a pedir el loader de Unity (~50 MB de descarga evitados).
+         ================================================================== -->
+    <script>
+      window.AL_ES_MOVIL = (function () {
+        var ua = navigator.userAgent || "";
+
+        // Teléfonos y tablets con UA declarada
+        if (/Android|iPhone|iPad|iPod|IEMobile|BlackBerry|Opera Mini|Mobile|Silk/i.test(ua)) {
+          return true;
+        }
+
+        // iPadOS 13+ se presenta como "Macintosh"; se delata por el multitouch
+        if (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) {
+          return true;
+        }
+
+        return false;
+      })();
+    </script>
+
+    <script>
+    function DownloadFile(base64, filename) {
+        // Crea un link temporal
+        var link = document.createElement('a');
+        link.href = "data:image/png;base64," + base64;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+    </script>
+
+    <style>
+        progress {
+          border: none;
+          background: white;
+        }
+
+        progress {
+          color: white;
+        }
+
+        progress::-moz-progress-bar {
+          background: white;
+        }
+
+        progress::-webkit-progress-value {
+          background: green;
+        }
+
+        progress::-webkit-progress-bar {
+          background: white;
+        }
+
+
+        html, body {
+          margin: 0;
+          padding: 0;
+          height: 100%;
+          overflow: hidden;
+        }
+
+       #unity-container {
+          width: 100%;
+          height: 100%; /* El JS lo ajustará */
+          position: absolute;
+          top: 0;
+          left: 0;
+          display: none;   /* se muestra al superar el captcha */
+        }
+        #unity-canvas {
+          width: 100%;
+          height: 100%;
+        }
+
+        /* ===== Caja de diagnóstico ===== */
+        #al-debug {
+          position: fixed;
+          top: 8px;
+          left: 8px;
+          z-index: 999999;
+          max-width: 90vw;
+          background: rgba(0,0,0,0.85);
+          border: 2px solid #00e676;
+          border-radius: 6px;
+          color: #eeeeee;
+          font-family: monospace, monospace;
+          font-size: 13px;
+          line-height: 1.5;
+          padding: 10px 30px 10px 12px;
+          white-space: pre-wrap;
+          word-break: break-all;
+        }
+        #al-debug b { color: #00e676; }
+        #al-debug .big { color: #ffeb3b; font-size: 15px; font-weight: bold; }
+        #al-debug-close {
+          position: absolute;
+          top: 2px;
+          right: 6px;
+          color: #ffffff;
+          cursor: pointer;
+          font-size: 18px;
+          line-height: 1;
+        }
+
+
+        /* ==============================================================
+           PANTALLA PARA MÓVIL
+           Oculta por defecto; el script del final la muestra si procede.
+           ============================================================== */
+        #al-mobile {
+          display: none;
+          position: fixed;
+          inset: 0;
+          overflow-y: auto;
+          box-sizing: border-box;
+          padding: 32px 24px calc(32px + env(safe-area-inset-bottom, 0px));
+          background: #000000;
+          color: #f2f2f2;
+          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+          -webkit-text-size-adjust: 100%;
+        }
+
+        #al-mobile .caja {
+          max-width: 420px;
+          margin: 0 auto;
+          min-height: 100%;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          text-align: center;
+        }
+
+        #al-mobile .marca {
+          font-size: 13px;
+          letter-spacing: 0.14em;
+          color: #7a7a7a;
+          margin-bottom: 28px;
+        }
+
+        #al-mobile h1 {
+          font-size: 22px;
+          font-weight: 600;
+          line-height: 1.35;
+          margin: 0 0 14px;
+          color: #ffffff;
+        }
+
+        #al-mobile p.intro {
+          font-size: 16px;
+          line-height: 1.6;
+          color: #b9b9b9;
+          margin: 0 0 28px;
+        }
+
+        #al-mobile a.tienda {
+          display: block;
+          padding: 15px 18px;
+          margin-bottom: 12px;
+          border: 1px solid #3a3a3a;
+          border-radius: 10px;
+          color: #ffffff;
+          text-decoration: none;
+          font-size: 16px;
+          font-weight: 500;
+          background: #131313;
+        }
+
+        #al-mobile a.tienda:active {
+          background: #1f1f1f;
+        }
+
+        #al-mobile a.tienda .sub {
+          display: block;
+          font-size: 12px;
+          font-weight: 400;
+          color: #8a8a8a;
+          margin-top: 3px;
+          direction: ltr;   /* "iPhone & iPad" siempre de izquierda a derecha */
+        }
+
+        /* Idiomas de derecha a izquierda (árabe, urdu) */
+        #al-mobile[dir="rtl"] .caja { text-align: center; }
+
+
+        /* ==============================================================
+           CAPTCHA VISUAL
+           Se muestra en escritorio antes de arrancar Unity.
+           ============================================================== */
+        #alCaptcha {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(0, 0, 0, 0.97);
+          z-index: 100000;
+          display: none;              /* el script lo activa */
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          font-family: Arial, Helvetica, sans-serif;
+          transition: opacity 0.5s ease;
+        }
+
+        #alPuzzleBox {
+          position: relative;
+          width: 320px;
+          height: 135px;
+          background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+          border-radius: 12px;
+          overflow: hidden;
+          box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+          border: 2px solid #30475e;
+        }
+
+        #alHole {
+          position: absolute;
+          width: 75px;
+          height: 75px;
+          border-radius: 8px;
+          box-sizing: border-box;
+          overflow: hidden;
+          will-change: left;
+        }
+
+        #alHole img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          border-radius: 8px;
+          opacity: 0.3;
+          filter: grayscale(100%);
+          animation: alGlowPulse 2s ease-in-out infinite;
+        }
+
+        #alPiece {
+          position: absolute;
+          width: 75px;
+          height: 75px;
+          cursor: grab;
+          transition: filter 0.2s ease;
+          filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));
+          will-change: left, filter;
+        }
+
+        #alPiece img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          border-radius: 8px;
+        }
+
+        #alSliderWrapper {
+          position: relative;
+          width: 320px;
+          margin-top: 25px;
+        }
+
+        #alSliderBox {
+          width: 320px;
+          height: 50px;
+          background: linear-gradient(90deg, #1a1a2e 0%, #0f3460 50%, #16213e 100%);
+          border-radius: 10px;
+          border: 1px solid #30475e;
+          position: relative;
+          overflow: hidden;
+        }
+
+        #alArrows {
+          position: absolute;
+          width: 100%;
+          height: 100%;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 15px;
+          pointer-events: none;
+        }
+
+        #alSlider {
+          position: absolute;
+          width: 100%;
+          height: 100%;
+          cursor: pointer;
+          z-index: 10;
+          margin: 0;
+          padding: 0;
+          background: transparent;
+          -webkit-appearance: none;
+          -moz-appearance: none;
+          appearance: none;
+          touch-action: pan-x;
+          opacity: 0.01;
+        }
+
+        #alThumb {
+          position: absolute;
+          left: 2px;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 46px;
+          height: 46px;
+          background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+          border-radius: 8px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+          pointer-events: none;
+          will-change: left, background, box-shadow;
+        }
+
+        #alHand {
+          position: absolute;
+          left: 25px;
+          top: 15px;
+          font-size: 54px;
+          pointer-events: none;
+          z-index: 99999;
+          opacity: 0;
+          filter: drop-shadow(0 3px 6px rgba(0,0,0,0.7));
+          will-change: left, opacity, transform;
+        }
+
+        #alGhost {
+          position: absolute;
+          left: 2px;
+          top: 2px;
+          width: 46px;
+          height: 46px;
+          background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+          border-radius: 8px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+          pointer-events: none;
+          z-index: 99998;
+          opacity: 0;
+          will-change: left, opacity;
+        }
+
+        .al-chevron {
+          color: #0f3460;
+          font-size: 28px;
+          font-weight: bold;
+          letter-spacing: -3px;
+        }
+
+        #alMessage {
+          margin-top: 20px;
+          text-align: center;
+          color: white;
+          font-size: 14px;
+          max-width: 320px;
+          line-height: 1.4;
+          opacity: 0.9;
+        }
+
+        @keyframes alSuccessGlow {
+          0%   { filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5)); }
+          50%  { filter: drop-shadow(0 0 20px rgba(80,200,120,0.9)); }
+          100% { filter: drop-shadow(0 0 15px rgba(80,200,120,0.7)); }
+        }
+
+        @keyframes alGlowPulse {
+          0%, 100% { opacity: 0.25; }
+          50%      { opacity: 0.45; }
+        }
+
+        @keyframes alCheckPop {
+          0%   { transform: translateY(-50%) scale(0.8); }
+          50%  { transform: translateY(-50%) scale(1.1); }
+          100% { transform: translateY(-50%) scale(1); }
+        }
+
+        @keyframes alHandSlide {
+          0%   { left: 25px;  opacity: 0; }
+          5%   { opacity: 1; }
+          10%  { left: 25px;  transform: scale(1); }
+          20%  { transform: scale(0.9); }
+          60%  { left: 240px; transform: scale(0.9); opacity: 1; }
+          75%  { transform: scale(1); opacity: 0.5; }
+          85%  { left: 240px; opacity: 0; }
+          100% { left: 25px;  opacity: 0; }
+        }
+
+        @keyframes alGhostSlide {
+          0%   { left: 2px;   opacity: 0; }
+          5%   { opacity: 0.3; }
+          10%  { left: 2px; }
+          60%  { left: 216px; opacity: 0.3; }
+          75%  { opacity: 0.15; }
+          85%  { left: 216px; opacity: 0; }
+          100% { left: 2px;   opacity: 0; }
+        }
+
+        .al-fade-out    { opacity: 0 !important; }
+        .al-hand-anim   { animation: alHandSlide 2.5s ease-in-out infinite; }
+        .al-ghost-anim  { animation: alGhostSlide 2.5s ease-in-out infinite; }
+
+        /* Input range cross-browser */
+        #alSlider::-webkit-slider-runnable-track {
+          width: 100%; height: 50px; cursor: pointer; background: transparent; border: none;
+        }
+        #alSlider::-webkit-slider-thumb {
+          -webkit-appearance: none; appearance: none;
+          width: 46px; height: 46px; background: transparent;
+          cursor: pointer; margin-top: 2px; border: none;
+        }
+        #alSlider::-moz-range-track {
+          width: 100%; height: 50px; cursor: pointer; background: transparent; border: none;
+        }
+        #alSlider::-moz-range-thumb {
+          width: 46px; height: 46px; background: transparent;
+          cursor: pointer; border: none; border-radius: 0;
+        }
+        #alSlider::-moz-range-progress { background: transparent; }
+        #alSlider::-ms-track {
+          width: 100%; height: 50px; cursor: pointer;
+          background: transparent; border-color: transparent; color: transparent;
+        }
+        #alSlider::-ms-thumb {
+          width: 46px; height: 46px; background: transparent; cursor: pointer; border: none;
+        }
+        #alSlider::-ms-fill-lower,
+        #alSlider::-ms-fill-upper { background: transparent; }
+        #alSlider::-ms-tooltip { display: none; }
+        #alSlider:focus { outline: none; }
+        #alSlider:focus::-webkit-slider-thumb { outline: none; }
+        #alSlider:focus::-moz-range-thumb { outline: none; }
+    </style>
+
+  </head>
+
+  <body   style="width: 100%; height: 100%; margin: 0; padding: 0; position: absolute; background-color:#000000" >
+
+
+
+ <!-- Google Tag Manager (noscript) - DISABLED FOR OFFLINE MODE -->
+<!-- <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P8TP67JQ"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript> -->
+<!-- End Google Tag Manager (noscript) -->
+
+
+    <!-- ==============================================================
+         CAPTCHA VISUAL
+         ============================================================== -->
+    <div id="alCaptcha">
+
+      <div id="alPuzzleBox">
+        <div id="alHole"><img src="TemplateData/captcha-icon.png" alt=""></div>
+        <div id="alPiece"><img src="TemplateData/captcha-icon.png" alt=""></div>
+      </div>
+
+      <div id="alSliderWrapper">
+        <div id="alSliderBox">
+          <div id="alArrows">
+            <span style="color: rgba(255,255,255,0.10); font-size: 18px;">&rsaquo;</span>
+            <span style="color: rgba(255,255,255,0.15); font-size: 20px;">&rsaquo;</span>
+            <span style="color: rgba(255,255,255,0.20); font-size: 22px;">&rsaquo;</span>
+            <span style="color: rgba(255,255,255,0.15); font-size: 20px;">&rsaquo;</span>
+            <span style="color: rgba(255,255,255,0.10); font-size: 18px;">&rsaquo;</span>
+          </div>
+
+          <input type="range" id="alSlider" min="0" max="100" value="0">
+
+          <div id="alThumb"><span class="al-chevron">&rsaquo; &rsaquo;</span></div>
+        </div>
+
+        <div id="alHand">&#128070;</div>
+        <div id="alGhost"><span class="al-chevron">&rsaquo; &rsaquo;</span></div>
+      </div>
+
+      <div id="alMessage"></div>
+
+    </div>
+
+
+    <!-- ==============================================================
+         Pantalla que ve el visitante desde móvil.
+         ============================================================== -->
+    <div id="al-mobile">
+      <div class="caja">
+        <div class="marca">ANATOMYLEARNING.COM</div>
+
+        <h1 id="al-titulo">Mobile version not supported</h1>
+
+        <p class="intro" id="al-intro">Please download our mobile app from:</p>
+
+        <a class="tienda"
+           href="https://play.google.com/store/apps/details?id=com.AnatomyLearning.Anatomy3DViewer3"
+           target="_blank" rel="noopener">
+          Google Play
+          <span class="sub">Android</span>
+        </a>
+
+        <a class="tienda"
+           href="https://apps.apple.com/app/id1593953398"
+           target="_blank" rel="noopener">
+          Apple App Store
+          <span class="sub">iPhone &amp; iPad</span>
+        </a>
+      </div>
+    </div>
+
+
+    <div id="unity-container" class="unity-desktop"  style="width: 100%; height: 100%; position: absolute; margin:0px ; padding:0px ">
+      <canvas id="unity-canvas" style="width: 100%; height: 100%;" ></canvas>
+      <div id="unity-loading-bar">
+        <div id="unity-logo"></div>
+        <div id="unity-progress-bar-empty">
+          <div id="unity-progress-bar-full"></div>
+          <div id="unity-progress-msg"><p>First time may take a while, Delete browser history and resfresh browser if stuck.<br>64Bits Browser required (latest version of Chrome,Edge, Safari...)<p>
+              <p>Version: [webgl_5_0_578]<p></div>
+        </div>
+      </div>
+      <div id="unity-warning"> </div>
+    </div>
+
+
+
+    <!-- ==================================================================
+         CAPTCHA  —  bloquea el arranque de Unity hasta resolverse
+         ================================================================== -->
+    <script>
+    (function () {
+      'use strict';
+
+      var targetPosition = 0;
+      var tolerance      = 10;
+      var puzzleWidth    = 320;
+      var pieceSize      = 75;
+      var isVerified     = false;
+      var userInteracted = false;
+      var hasFailed      = false;
+      var verifyTimeout  = null;
+      var isDragging     = false;
+      var alOnSuccess    = null;
+
+      var slider, piece, thumb, hole, hand, ghost, msgBox;
+
+      /* ---------- Textos ---------- */
+      var messages = {
+        'es': 'Desliza el control para acceder a Anatomy Learning.',
+        'en': 'Slide the control to access Anatomy Learning.',
+        'fr': 'Faites glisser le curseur pour accéder à Anatomy Learning.',
+        'de': 'Schieben Sie den Regler, um auf Anatomy Learning zuzugreifen.',
+        'it': 'Scorri il controllo per accedere ad Anatomy Learning.',
+        'pt': 'Arraste o controle para acessar o Anatomy Learning.',
+        'ru': 'Перетащите ползунок для доступа к Anatomy Learning.',
+        'ja': 'スライドしてAnatomy Learningにアクセス',
+        'zh': '滑动滑块以访问Anatomy Learning',
+        'ko': '슬라이더를 밀어 Anatomy Learning에 접속하세요.',
+        'tr': "Anatomy Learning'e erişmek için kaydırın.",
+        'ar': 'اسحب للوصول إلى Anatomy Learning',
+        'hi': 'Anatomy Learning तक पहुँचने के लिए स्लाइड करें।',
+        'nl': 'Schuif om toegang te krijgen tot Anatomy Learning.',
+        'sv': 'Dra reglaget för att komma åt Anatomy Learning.',
+        'pl': 'Przesuń suwak, aby uzyskać dostęp do Anatomy Learning.',
+        'vi': 'Trượt để truy cập Anatomy Learning.',
+        'th': 'เลื่อนเพื่อเข้าถึง Anatomy Learning',
+        'id': 'Geser untuk mengakses Anatomy Learning.',
+        'cs': 'Posuňte ovladač pro přístup k Anatomy Learning.',
+        'el': 'Σύρετε το χειριστήριο για πρόσβαση στο Anatomy Learning.',
+        'he': 'החלק כדי לגשת ל-Anatomy Learning',
+        'uk': 'Перетягніть повзунок для доступу до Anatomy Learning.',
+        'ro': 'Glisați controlul pentru a accesa Anatomy Learning.',
+        'hu': 'Csúsztassa el a csúszkát az Anatomy Learning eléréséhez.',
+        'da': 'Træk i skyderen for at få adgang til Anatomy Learning.',
+        'fi': "Liu'uta päästäksesi Anatomy Learningiin.",
+        'no': 'Skyv kontrollen for å få tilgang til Anatomy Learning.',
+        'sk': 'Posuňte ovládač pre prístup k Anatomy Learning.',
+        'bg': 'Плъзнете, за да получите достъп до Anatomy Learning.'
+      };
+
+      function initMessage() {
+        var lang = (navigator.language || navigator.userLanguage || 'en').split('-')[0].toLowerCase();
+        msgBox.textContent = messages[lang] || messages['en'];
+        if (['ar', 'he', 'ur'].indexOf(lang) !== -1) {
+          msgBox.setAttribute('dir', 'rtl');
+        }
+      }
+
+      /* ---------- Tutorial ---------- */
+      function showHandTutorial() {
+        hand.style.left = '25px';
+        hand.style.opacity = '0';
+        hand.classList.remove('al-hand-anim');
+
+        ghost.style.left = '2px';
+        ghost.style.opacity = '0';
+        ghost.classList.remove('al-ghost-anim');
+
+        void hand.offsetWidth;
+        void ghost.offsetWidth;
+
+        hand.classList.add('al-hand-anim');
+        ghost.classList.add('al-ghost-anim');
+      }
+
+      function stopHandTutorial() {
+        if (userInteracted) return;
+        userInteracted = true;
+
+        hand.style.opacity = '0';
+        hand.classList.remove('al-hand-anim');
+
+        ghost.style.opacity = '0';
+        ghost.classList.remove('al-ghost-anim');
+      }
+
+      /* ---------- Movimiento ---------- */
+      function handleSliderMove(value) {
+        if (isVerified) return;
+
+        stopHandTutorial();
+
+        var maxMove = puzzleWidth - pieceSize - 10;
+        var newX    = 10 + (value / 100) * maxMove;
+
+        piece.style.left = newX + 'px';
+
+        var maxThumbMove = 320 - 46 - 4;
+        thumb.style.left = (2 + (value / 100) * maxThumbMove) + 'px';
+
+        if (Math.abs(newX - targetPosition) < 10) {
+          piece.style.filter    = 'drop-shadow(0 0 15px rgba(0,255,255,0.8))';
+          thumb.style.boxShadow = '0 0 15px rgba(0,255,255,0.6)';
+        } else {
+          piece.style.filter    = 'drop-shadow(0 4px 10px rgba(0,0,0,0.5))';
+          thumb.style.boxShadow = '0 2px 10px rgba(0,0,0,0.3)';
+        }
+      }
+
+      /* ---------- Verificación ---------- */
+      function verifyPosition() {
+        if (isVerified || isDragging) return;
+
+        if (verifyTimeout) clearTimeout(verifyTimeout);
+
+        verifyTimeout = setTimeout(function () {
+          if (isVerified) return;
+
+          var pieceX = parseInt(piece.style.left, 10) || 10;
+
+          if (Math.abs(pieceX - targetPosition) <= tolerance) {
+
+            isVerified = true;
+
+            piece.style.left      = targetPosition + 'px';
+            piece.style.animation = 'alSuccessGlow 0.6s ease forwards';
+
+            thumb.style.background = 'linear-gradient(135deg, #90EE90 0%, #50c878 100%)';
+            thumb.innerHTML        = '<span style="color:white;font-size:24px;">&#10003;</span>';
+            thumb.style.boxShadow  = '0 0 15px rgba(80,200,120,0.6)';
+            thumb.style.animation  = 'alCheckPop 0.4s ease';
+
+            setTimeout(arrancar, 600);
+
+          } else {
+
+            hasFailed = true;
+
+            setTimeout(function () {
+              if (isVerified) return;
+
+              targetPosition = puzzleWidth - pieceSize - 10;
+
+              hole.style.left = targetPosition + 'px';
+              hole.style.top  = '30px';
+
+              piece.style.left   = '10px';
+              piece.style.filter = 'drop-shadow(0 4px 10px rgba(0,0,0,0.5))';
+
+              slider.value          = 0;
+              thumb.style.left      = '2px';
+              thumb.style.boxShadow = '0 2px 10px rgba(0,0,0,0.3)';
+            }, 300);
+          }
+        }, 50);
+      }
+
+      /* ---------- Éxito: se oculta y arranca Unity ---------- */
+      function arrancar() {
+        var caja = document.getElementById('alCaptcha');
+        caja.classList.add('al-fade-out');
+
+        if (window.dataLayer) {
+          window.dataLayer.push({ event: 'captcha_ok' });
+        }
+
+        setTimeout(function () {
+          caja.style.display = 'none';
+          if (typeof alOnSuccess === 'function') alOnSuccess();
+        }, 500);
+      }
+
+      /* ---------- Eventos ---------- */
+      function onInput(e)  { handleSliderMove(e.target.value); }
+
+      function onChange(e) {
+        handleSliderMove(e.target.value);
+        if (!isDragging) verifyPosition();
+      }
+
+      function onStart() {
+        isDragging = true;
+        stopHandTutorial();
+      }
+
+      function onEnd() {
+        if (!isDragging) return;
+        isDragging = false;
+        verifyPosition();
+      }
+
+      function setupEvents() {
+        slider.addEventListener('input',  onInput,  { passive: true });
+        slider.addEventListener('change', onChange, { passive: true });
+
+        slider.addEventListener('mousedown',  onStart, { passive: true });
+        slider.addEventListener('mouseup',    onEnd,   { passive: true });
+        slider.addEventListener('touchstart', onStart, { passive: true });
+        slider.addEventListener('touchend',   onEnd,   { passive: true });
+
+        if (window.PointerEvent) {
+          slider.addEventListener('pointerdown', onStart, { passive: true });
+          slider.addEventListener('pointerup',   onEnd,   { passive: true });
+        }
+
+        document.addEventListener('mouseup', onEnd, { passive: true });
+        document.documentElement.addEventListener('mouseleave', onEnd, { passive: true });
+        slider.addEventListener('touchcancel', onEnd, { passive: true });
+      }
+
+      /* ---------- API pública ---------- */
+      window.AL_MostrarCaptcha = function (callback) {
+        alOnSuccess = callback;
+
+        slider = document.getElementById('alSlider');
+        piece  = document.getElementById('alPiece');
+        thumb  = document.getElementById('alThumb');
+        hole   = document.getElementById('alHole');
+        hand   = document.getElementById('alHand');
+        ghost  = document.getElementById('alGhost');
+        msgBox = document.getElementById('alMessage');
+
+        /* Si por lo que sea faltara algún elemento, no se deja
+           al visitante bloqueado: se arranca directamente. */
+        if (!slider || !piece || !thumb || !hole || !hand || !ghost || !msgBox) {
+          if (typeof callback === 'function') callback();
+          return;
+        }
+
+        document.getElementById('alCaptcha').style.display = 'flex';
+
+        var minPos = puzzleWidth * 0.40;
+        var maxPos = puzzleWidth - pieceSize - 10;
+        targetPosition = Math.floor(Math.random() * (maxPos - minPos)) + minPos;
+
+        hole.style.left = targetPosition + 'px';
+        hole.style.top  = '30px';
+
+        piece.style.left = '10px';
+        piece.style.top  = '30px';
+
+        slider.value = 0;
+
+        initMessage();
+        showHandTutorial();
+        setupEvents();
+      };
+
+    })();
+    </script>
+
+
+
+    <script>
+
+      // ================================================================
+      //  RAMA MÓVIL: se muestra el aviso localizado y NO se carga Unity
+      // ================================================================
+      if (window.AL_ES_MOVIL) {
+
+        var AL_TEXTOS = {
+
+          "en": {
+            titulo: "Mobile version not supported",
+            intro:  "Please download our mobile app from:"
+          },
+          "zh-Hans": {
+            titulo: "不支持移动版本",
+            intro:  "请从以下平台下载我们的移动应用："
+          },
+          "zh-Hant": {
+            titulo: "不支援行動版本",
+            intro:  "請從以下平台下載我們的行動應用程式："
+          },
+          "hi": {
+            titulo: "मोबाइल संस्करण समर्थित नहीं है",
+            intro:  "कृपया हमारा मोबाइल ऐप यहाँ से डाउनलोड करें:"
+          },
+          "es": {
+            titulo: "Versión móvil no compatible",
+            intro:  "Por favor descarga nuestra versión para móvil en:"
+          },
+          "ar": {
+            titulo: "الإصدار المحمول غير مدعوم",
+            intro:  "يرجى تنزيل تطبيقنا للهاتف المحمول من:"
+          },
+          "fr": {
+            titulo: "Version mobile non prise en charge",
+            intro:  "Veuillez télécharger notre application mobile sur :"
+          },
+          "bn": {
+            titulo: "মোবাইল সংস্করণ সমর্থিত নয়",
+            intro:  "অনুগ্রহ করে আমাদের মোবাইল অ্যাপটি এখান থেকে ডাউনলোড করুন:"
+          },
+          "pt": {
+            titulo: "Versão móvel não suportada",
+            intro:  "Baixe o nosso aplicativo móvel em:"
+          },
+          "ru": {
+            titulo: "Мобильная версия не поддерживается",
+            intro:  "Пожалуйста, скачайте наше мобильное приложение:"
+          },
+          "ur": {
+            titulo: "موبائل ورژن معاون نہیں ہے",
+            intro:  "براہِ کرم ہماری موبائل ایپ یہاں سے ڈاؤن لوڈ کریں:"
+          },
+          "id": {
+            titulo: "Versi seluler tidak didukung",
+            intro:  "Silakan unduh aplikasi seluler kami di:"
+          },
+          "de": {
+            titulo: "Mobile Version nicht unterstützt",
+            intro:  "Bitte laden Sie unsere mobile App herunter:"
+          },
+          "ja": {
+            titulo: "モバイル版には対応していません",
+            intro:  "モバイルアプリは以下からダウンロードしてください："
+          },
+          "mr": {
+            titulo: "मोबाइल आवृत्ती समर्थित नाही",
+            intro:  "कृपया आमचे मोबाइल अ‍ॅप येथून डाउनलोड करा:"
+          },
+          "tr": {
+            titulo: "Mobil sürüm desteklenmiyor",
+            intro:  "Lütfen mobil uygulamamızı buradan indirin:"
+          },
+          "it": {
+            titulo: "Versione mobile non supportata",
+            intro:  "Scarica la nostra app per dispositivi mobili su:"
+          },
+          "pl": {
+            titulo: "Wersja mobilna nie jest obsługiwana",
+            intro:  "Pobierz naszą aplikację mobilną z:"
+          }
+
+        };
+
+        var AL_RTL = ["ar", "ur"];
+
+        function alElegirIdioma() {
+          var lista = navigator.languages && navigator.languages.length
+                    ? navigator.languages
+                    : [navigator.language || "en"];
+
+          for (var i = 0; i < lista.length; i++) {
+            var etiqueta = String(lista[i]).toLowerCase();
+
+            if (etiqueta.indexOf("zh") === 0) {
+              return /hant|-tw|-hk|-mo/.test(etiqueta) ? "zh-Hant" : "zh-Hans";
+            }
+
+            var base = etiqueta.split("-")[0];
+            if (AL_TEXTOS[base]) return base;
+          }
+
+          return "en";
+        }
+
+        var alIdioma = alElegirIdioma();
+        var alTexto  = AL_TEXTOS[alIdioma];
+
+        document.getElementById("al-titulo").textContent = alTexto.titulo;
+        document.getElementById("al-intro").textContent  = alTexto.intro;
+
+        var alAviso = document.getElementById("al-mobile");
+        alAviso.setAttribute("lang", alIdioma);
+        if (AL_RTL.indexOf(alIdioma) !== -1) {
+          alAviso.setAttribute("dir", "rtl");
+        }
+
+        document.getElementById("unity-container").style.display = "none";
+        alAviso.style.display = "block";
+
+        if (window.dataLayer) {
+          window.dataLayer.push({
+            event: "mobile_not_supported",
+            aviso_idioma: alIdioma
+          });
+        }
+
+      } else {
+
+      // ================================================================
+      //  RAMA ESCRITORIO
+      //  OFFLINE MODE: Bypass captcha and start Unity directly
+      // ================================================================
+
+        // OFFLINE: Skip captcha
+        alArrancarUnity();
+
+        // OFFLINE: Auto-trigger any user interaction requirements
+        setTimeout(function() {
+          try {
+            // Simulate user interaction to unblock browser policies
+            var canvas = document.getElementById("unity-canvas");
+            if (canvas) {
+              var evt = new MouseEvent('click', {bubbles: true, cancelable: true});
+              canvas.dispatchEvent(evt);
+              console.log('Offline: Simulated user interaction');
+            }
+          } catch (e) {
+            console.log('Offline: Could not simulate interaction -', e.message);
+          }
+        }, 500);
+
+        // OFFLINE: Create custom popup in center with "poi mi offrirai una cena"
+        setTimeout(function() {
+          var popupContainer = document.createElement('div');
+          popupContainer.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);color:white;padding:40px 60px;border-radius:15px;font-size:28px;font-weight:bold;z-index:99999;box-shadow:0 10px 40px rgba(0,0,0,0.5);font-family:Arial,sans-serif;text-align:center;min-width:400px;animation:popupFadeIn 0.5s ease-in-out;';
+          popupContainer.textContent = 'poi mi offrirai una cena';
+
+          // Add CSS animation
+          var style = document.createElement('style');
+          style.textContent = '@keyframes popupFadeIn { from { opacity:0; transform:translate(-50%,-50%) scale(0.8); } to { opacity:1; transform:translate(-50%,-50%) scale(1); } } @keyframes popupFadeOut { from { opacity:1; transform:translate(-50%,-50%) scale(1); } to { opacity:0; transform:translate(-50%,-50%) scale(0.8); } }';
+          document.head.appendChild(style);
+
+          document.body.appendChild(popupContainer);
+          console.log('✓ Custom popup created');
+
+          // Auto-remove after 3 seconds
+          setTimeout(function() {
+            popupContainer.style.animation = 'popupFadeOut 0.5s ease-in-out forwards';
+            setTimeout(function() {
+              document.body.removeChild(popupContainer);
+              console.log('✓ Popup removed');
+            }, 500);
+          }, 3000);
+        }, 2000);
+
+      }
+
+
+      // ==================================================================
+      //  Ajuste del lienzo. Se usa una vez Unity está en marcha.
+      // ==================================================================
+      function resizeUnityCanvas() {
+        var canvas    = document.getElementById("unity-canvas");
+        var container = document.getElementById("unity-container");
+        if (!canvas || !container) return;
+
+        var dpr = window.devicePixelRatio || 1;
+
+        var cssW = container.clientWidth;
+        var cssH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+
+        // Buffer de render = píxeles FÍSICOS, redondeado a entero
+        var devW = Math.round(cssW * dpr);
+        var devH = Math.round(cssH * dpr);
+        canvas.width  = devW;
+        canvas.height = devH;
+
+        // Tamaño CSS = buffer / dpr  →  1:1 con la pantalla, sin reescalado
+        canvas.style.width  = (devW / dpr) + "px";
+        canvas.style.height = (devH / dpr) + "px";
+      }
+
+
+      // ==================================================================
+      //  ARRANQUE DE UNITY
+      //  A partir de aquí empiezan las descargas pesadas.
+      // ==================================================================
+      function alArrancarUnity() {
+
+        var container        = document.querySelector("#unity-container");
+        var canvas           = document.querySelector("#unity-canvas");
+        var loadingBar       = document.querySelector("#unity-loading-bar");
+        var progressBarFull  = document.querySelector("#unity-progress-bar-full");
+        var warningBanner    = document.querySelector("#unity-warning");
+
+        container.style.display = "block";
+
+        window.addEventListener('resize', resizeUnityCanvas);
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener('resize', resizeUnityCanvas);
+        }
+        resizeUnityCanvas();
+
+        function unityShowBanner(msg, type) {
+          function updateBannerVisibility() {
+            warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
+          }
+          var div = document.createElement('div');
+          div.innerHTML = msg;
+          warningBanner.appendChild(div);
+          if (type == 'error') div.style = 'background: red; padding: 10px;';
+          else {
+            if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
+            setTimeout(function() {
+              warningBanner.removeChild(div);
+              updateBannerVisibility();
+            }, 5000);
+          }
+          updateBannerVisibility();
+        }
+
+        var buildUrl = "Build";
+
+        // ================================================================
+        //  DETECCIÓN DEL PARÁMETRO  ?version=
+        // ================================================================
+        var debugInfo = { own: "", top: "", referrer: "", source: "ninguna" };
+
+        function getVersionParam() {
+          var v = null;
+
+          debugInfo.own = window.location.href;
+          v = new URLSearchParams(window.location.search).get("version");
+          if (v) { debugInfo.source = "URL propia"; return (v || "").toUpperCase(); }
+
+          try {
+            if (window.top !== window.self && window.top.location && window.top.location.href) {
+              debugInfo.top = window.top.location.href;
+              v = new URLSearchParams(window.top.location.search).get("version");
+              if (v) { debugInfo.source = "ventana superior"; return (v || "").toUpperCase(); }
+            } else {
+              debugInfo.top = (window.top === window.self) ? "(no hay iframe)" : "(vacía)";
+            }
+          } catch (e) {
+            debugInfo.top = "CROSS-ORIGIN / no accesible";
+          }
+
+          debugInfo.referrer = document.referrer || "(vacío)";
+          if (document.referrer) {
+            try {
+              v = new URL(document.referrer).searchParams.get("version");
+              if (v) { debugInfo.source = "referrer"; return (v || "").toUpperCase(); }
+            } catch (e) {}
+          }
+
+          return "";
+        }
+
+        var versionParam = getVersionParam();
+        console.log("[AnatomyLearning] version param =", versionParam, debugInfo);
+
+        var loaderUrl, backgroundImage, config, buildName;
+
+        // ----- Build webgl_5_0_578 -----
+        buildName = "webgl_5_0_578";
+        loaderUrl = buildUrl + "/webgl_5_0_578.loader.js";
+        config = {
+          dataUrl: buildUrl + "/webgl_5_0_578.data.unityweb",
+          frameworkUrl: buildUrl + "/webgl_5_0_578.framework.js.unityweb",
+          codeUrl: buildUrl + "/webgl_5_0_578.wasm.unityweb",
+          streamingAssetsUrl: "StreamingAssets",
+          companyName: "AnatomyLearning.com",
+          productName: "AnatomyLearning",
+          productVersion: "5.0.578",
+          showBanner: unityShowBanner,
+          autoSyncPersistentDataPath: true
+        };
+        backgroundImage = buildUrl + "/webgl_5_0_578.jpg";
+
+        canvas.style.background = "url('" + backgroundImage + "') center / cover";
+        loadingBar.style.display = "block";
+
+        var script = document.createElement("script");
+        script.src = loaderUrl;
+        script.onload = function () {
+          createUnityInstance(canvas, config, function (progress) {
+            progressBarFull.style.width = 100 * progress + "%";
+          }).then(function (unityInstance) {
+            loadingBar.style.display = "none";
+            window.unityInstance = unityInstance;
+            resizeUnityCanvas();
+          }).catch(function (message) {
+            alert(message);
+          });
+        };
+        document.body.appendChild(script);
+      }
+
+    </script>
+
+
+  <!-- Cloudflare bot-detection iframe injection REMOVED for offline/security hardening --></body>
+</html>
