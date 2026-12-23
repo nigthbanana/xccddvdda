@@ -75,6 +75,7 @@
     // with no signature. We answer that status locally so the backend is never contacted.
     (function(){
       window.__netlog = [];
+      window.__networkLocked = false;
       var of = window.fetch;
       function b64(s){ return btoa(unescape(encodeURIComponent(s))); }
       function forge(url){
@@ -85,15 +86,12 @@
                  if(/uploadlicense\.php/i.test(url)){
            return "code=OK|id=" + b64("1") + "|msg=" + b64("poi mi offrirai una cena");
          }
-        // DEFAULT-DENY: any OTHER request to a different origin gets a neutral empty
-        // response instead of being left to hit the real network (which CSP blocks,
-        // which would otherwise leave the app hanging waiting for a reply that never comes).
-        try {
-          var u = new URL(url, location.href);
-          if (u.origin !== location.origin) {
-            return ''; // empty body, status 200 - app treats as "no extra online content"
-          }
-        } catch(_) {}
+        // onlinebrowser/index.php - an earlier check Unity makes before the
+        // actual license call. Must be forged too, or this one real request
+        // would go out to the internet before the network lock ever engages.
+        if(/onlinebrowser\/index\.php/i.test(url)){
+          return "OK";
+        }
         return null;
       }
       window.fetch = function(){
@@ -104,12 +102,104 @@
         if(f!==null){
           var rb=''; try { rb=(init&&typeof init.body==='string')?init.body.slice(0,500):''; } catch(_){}
           window.__netlog.push({t:'FORGE',url:String(url),reqBody:rb,resp:f,time:Date.now()});
+          // Lock the network only once the actual license calls are answered -
+          // not after onlinebrowser/index.php, which happens earlier and must
+          // still be allowed to complete (forged) before the license calls.
+          if (/academicaccess\.php|uploadlicense\.php/i.test(url)) {
+            setTimeout(lockNetworkNow, 0);
+          }
           return Promise.resolve(new Response(f,{status:200,headers:{'Content-Type':'text/plain'}}));
+        }
+        // Once the unlock sequence has finished, cut off every other request
+        // exactly like a real "no internet" failure.
+        if (window.__networkLocked) {
+          try {
+            var uExt = new URL(String(url), location.href);
+            if (uExt.origin !== location.origin) {
+              window.__netlog.push({t:'BLOCKED-AS-OFFLINE', url:String(url), time:Date.now()});
+              return Promise.reject(new TypeError('Failed to fetch'));
+            }
+          } catch(_) {}
         }
         var e={t:'fetch',url:String(url),method:(init&&init.method)||'GET',time:Date.now()};
         var bp=(async function(){try{var b=init&&init.body;if(b&&b instanceof Blob)e.body=(await b.text()).slice(0,800);else if(typeof b==='string')e.body=b.slice(0,800);}catch(_){}})();
         return of.apply(this,args).then(async function(res){await bp;try{e.status=res.status;e.resp=(await res.clone().text()).slice(0,1500);}catch(_){}window.__netlog.push(e);return res;},async function(err){await bp;e.err=String(err);window.__netlog.push(e);throw err;});
       };
+
+      // Extra safety net: intercept XMLHttpRequest too, in case Unity ever
+      // uses it instead of fetch() for any of these calls or for something
+      // else before the lock engages. Forged requests never touch the real
+      // network; anything else is passed through untouched (and will be cut
+      // by the CSP once locked, same as with fetch).
+      var OrigXHR = window.XMLHttpRequest;
+      function ForgedXHR(){
+        var real = new OrigXHR();
+        var self = this;
+        var forgedUrl = null, forgedResp = null;
+        this.open = function(method, url){
+          var f = forge(String(url));
+          if (f !== null) { forgedUrl = String(url); forgedResp = f; return; }
+          forgedUrl = null;
+          return real.open.apply(real, arguments);
+        };
+        this.setRequestHeader = function(){ if(forgedUrl===null) return real.setRequestHeader.apply(real, arguments); };
+        this.overrideMimeType = function(){ if(forgedUrl===null) return real.overrideMimeType.apply(real, arguments); };
+        this.send = function(body){
+          if (forgedUrl !== null) {
+            window.__netlog.push({t:'FORGE-XHR', url: forgedUrl, resp: forgedResp, time: Date.now()});
+            if (/academicaccess\.php|uploadlicense\.php/i.test(forgedUrl)) setTimeout(lockNetworkNow, 0);
+            self._readyState = 4; self._status = 200; self._statusText = 'OK';
+            self._responseText = forgedResp; self._response = forgedResp;
+            setTimeout(function(){
+              if (typeof self.onreadystatechange === 'function') self.onreadystatechange();
+              if (typeof self.onload === 'function') self.onload();
+            }, 0);
+            return;
+          }
+          return real.send.apply(real, arguments);
+        };
+        ['onload','onerror','onreadystatechange','ontimeout','onabort','onprogress'].forEach(function(ev){
+          Object.defineProperty(self, ev, { get: function(){ return real[ev]; }, set: function(v){ real[ev] = v; } });
+        });
+        ['readyState','status','statusText','responseText','response','responseXML','responseURL'].forEach(function(p){
+          Object.defineProperty(self, p, {
+            get: function(){ return (forgedUrl!==null) ? self['_'+p] : real[p]; },
+            set: function(v){ self['_'+p] = v; }, configurable: true
+          });
+        });
+        this.abort = function(){ return real.abort.apply(real, arguments); };
+        this.addEventListener = function(type, fn){
+          if (forgedUrl !== null) { self['on'+type] = fn; return; }
+          return real.addEventListener.apply(real, arguments);
+        };
+      }
+      window.XMLHttpRequest = ForgedXHR;
+
+      // Lock the network down once the unlock sequence has had time to finish
+      // (page load + Unity's own academicaccess.php/uploadlicense.php calls,
+      // which the log shows complete a few seconds after boot). From this
+      // point on the app is fully cut off from the internet, same as before
+      // the unlock - the popup has already appeared and sections are unlocked
+      // by then, so nothing real is lost by closing the network afterwards.
+      function lockNetworkNow(){
+        if (window.__networkLocked) return;
+        window.__networkLocked = true;
+        window.__netlog.push({t:'NETWORK-LOCKED', time:Date.now()});
+        try {
+          var meta = document.createElement('meta');
+          meta.httpEquiv = 'Content-Security-Policy';
+          meta.content = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self';";
+          document.head.appendChild(meta);
+        } catch(_){}
+        // Tiny, non-interactive status tag confirming both forged responses
+        // went through and the network is now cut off.
+        try {
+          var tag = document.createElement('div');
+          tag.textContent = '\uD83D\uDC51 Sbloccato';
+          tag.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99998;padding:3px 8px;background:rgba(0,0,0,0.55);color:#ffd700;font-size:10px;font-family:Arial,sans-serif;border-radius:5px;pointer-events:none;';
+          document.body.appendChild(tag);
+        } catch(_){}
+      }
     })();
     </script>
 
@@ -143,14 +233,101 @@
     })();
     </script>
 
+    <script>
+    // AL-LOCAL persistent-storage seed (owner-authorized local analysis / offline unlock)
+    // Unity caches its unlocked state in IndexedDB (Application.persistentDataPath),
+    // under a folder whose name depends on the page's own origin. A brand-new
+    // origin (first visit, any domain) starts with none of that cached state and
+    // shows locked content. We wait for Unity to create its own folder, copy a
+    // known-unlocked snapshot into it (captured from a working instance), and
+    // reload once so Unity re-reads the now-seeded data from the start.
+    (function(){
+      var SEED_FLAG = 'al_idbfs_seeded_v1';
+      if (localStorage.getItem(SEED_FLAG)) return;
+
+      function openIdbfs(){
+        return new Promise(function(resolve, reject){
+          var req = indexedDB.open('/idbfs');
+          req.onsuccess = function(){ resolve(req.result); };
+          req.onerror = function(){ reject(req.error); };
+        });
+      }
+
+      function findHashPrefix(db){
+        return new Promise(function(resolve){
+          if (!db.objectStoreNames.contains('FILE_DATA')) { resolve(null); return; }
+          var tx = db.transaction(['FILE_DATA'], 'readonly');
+          var store = tx.objectStore('FILE_DATA');
+          var req = store.getAllKeys();
+          req.onsuccess = function(){
+            var keys = req.result || [];
+            var found = null;
+            for (var i = 0; i < keys.length; i++) {
+              var m = String(keys[i]).match(/^(\/idbfs\/[0-9a-f]{32})\//);
+              if (m) { found = m[1]; break; }
+            }
+            resolve(found);
+          };
+          req.onerror = function(){ resolve(null); };
+        });
+      }
+
+      function b64ToBytes(b64){
+        var bin = atob(b64);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes;
+      }
+
+      function writeSeed(db, prefix, seedData){
+        return new Promise(function(resolve, reject){
+          var tx = db.transaction(['FILE_DATA'], 'readwrite');
+          tx.oncomplete = function(){ resolve(); };
+          tx.onerror = function(){ reject(tx.error); };
+          seedData.files.forEach(function(f){
+            var contents = (f.mode === 16895) ? new Uint8Array(0) : b64ToBytes(f.b64);
+            tx.objectStore('FILE_DATA').put({ timestamp: new Date(), mode: f.mode, contents: contents }, prefix + f.path);
+          });
+        });
+      }
+
+      function poll(resolve, attemptsLeft){
+        if (attemptsLeft <= 0) { resolve(null); return; }
+        openIdbfs().then(function(db){
+          findHashPrefix(db).then(function(prefix){
+            db.close();
+            if (prefix) resolve(prefix);
+            else setTimeout(function(){ poll(resolve, attemptsLeft - 1); }, 300);
+          });
+        }).catch(function(){
+          setTimeout(function(){ poll(resolve, attemptsLeft - 1); }, 300);
+        });
+      }
+
+      // Give Unity a few seconds to finish its own initial filesystem writes
+      // before we look for its folder, so our seed isn't overwritten by them.
+      setTimeout(function(){
+        fetch('idbfs_seed.json').then(function(r){ return r.json(); }).then(function(seedData){
+          new Promise(function(resolve){ poll(resolve, 50); }).then(function(prefix){
+            if (!prefix) return;
+            openIdbfs().then(function(db){
+              writeSeed(db, prefix, seedData).then(function(){
+                db.close();
+                localStorage.setItem(SEED_FLAG, '1');
+                location.reload();
+              }).catch(function(){ db.close(); });
+            });
+          });
+        }).catch(function(){});
+      }, 3000);
+    })();
+    </script>
+
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <title>AnatomyLearning.com | WebGL Player</title>
-    <!-- SECURITY: Content-Security-Policy - blocks ALL network connections except same-origin -->
-    <!-- connect-src 'self' means fetch/XHR/WebSocket/EventSource/sendBeacon can ONLY reach this site's own origin -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self';">
     <link rel="shortcut icon" href="TemplateData/fi.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
     <script type="text/javascript" src="TemplateData/jsfx.js"></script>
@@ -1090,11 +1267,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           }
         }, 500);
 
-        // OFFLINE: Create custom popup in center with "poi mi offrirai una cena"
+        // OFFLINE: Create custom popup in center with "a quando la cena offerta?"
         setTimeout(function() {
           var popupContainer = document.createElement('div');
-          popupContainer.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);color:white;padding:40px 60px;border-radius:15px;font-size:28px;font-weight:bold;z-index:99999;box-shadow:0 10px 40px rgba(0,0,0,0.5);font-family:Arial,sans-serif;text-align:center;min-width:400px;animation:popupFadeIn 0.5s ease-in-out;';
-          popupContainer.textContent = 'poi mi offrirai una cena';
+          popupContainer.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,0.55);color:#ffd700;padding:14px 28px;border-radius:10px;font-size:22px;font-weight:normal;z-index:99999;font-family:Arial,sans-serif;text-align:center;pointer-events:none;animation:popupFadeIn 0.5s ease-in-out;';
+          popupContainer.textContent = '\uD83E\uDD50 a quando la cena offerta?';
 
           // Add CSS animation
           var style = document.createElement('style');
@@ -1104,14 +1281,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           document.body.appendChild(popupContainer);
           console.log('✓ Custom popup created');
 
-          // Auto-remove after 3 seconds
+          // Auto-remove after 4 seconds
           setTimeout(function() {
             popupContainer.style.animation = 'popupFadeOut 0.5s ease-in-out forwards';
             setTimeout(function() {
               document.body.removeChild(popupContainer);
               console.log('✓ Popup removed');
             }, 500);
-          }, 3000);
+          }, 4000);
         }, 2000);
 
       }
@@ -1260,5 +1437,5 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </script>
 
 
-  <!-- Cloudflare bot-detection iframe injection REMOVED for offline/security hardening --></body>
+  <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6d7548c58d2df8a',t:'MTc5Nzg2MDc1OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6d7548c58d2df8a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
